@@ -4,11 +4,11 @@
 
 A small desktop reference application for preparing a short English message outside the game and requesting one explicit in-game chat confirmation using a separate compatible VanaCore addon (not provided here). It is useful as a starting point for accessibility and communication tools. The Sample has no translation API, account, HTTP client, telemetry, network connection to the game, or input synthesis. It uses only a selected local mailbox folder.
 
-**Important:** The native VanaChatBridge addon, version 0.3.4, is not included in this repository. This project does not constitute approval to use the addon on any server. The addon is a proposed T1 attended chat helper; it has not been submitted to or approved by CatsEyeXI staff. Do not use it on CatsEyeXI before approval of the actual addon and usage scope. An offline mock is available without the addon or a game.
+**Important:** The native VanaChatBridge addon, version 0.3.4, is not included in this repository. This project does not constitute approval to use the addon on any server. The addon is a proposed T1 attended chat helper. On 2027-01-01, version 0.3.4 was published on FFXIPS and a Trusted review was requested. It is pending review; neither Trusted status nor CatsEyeXI usage approval has been confirmed. Do not use it on CatsEyeXI before approval of the actual addon and usage scope. An offline mock is available without the addon or a game.
 
 ## Try the Sample offline
 
-1. Download the Windows x64 Sample release when it is made available and extract it to a new local folder.
+1. Download the [Windows x64 Sample 0.3.4.1 preview](https://github.com/vizgaruv/VanaChatBridge-Sample/releases/tag/v0.3.4.1) and extract it to a new local folder.
 2. Run Sample.exe (self-contained .NET, no installation needed).
 3. Select **Offline mock**, choose PT, LS1 or LS2, enter a short ASCII line such as "Hello, this is a test.", and press **Request confirmation**.
 4. Press **Confirm mock**. The result is **Simulated**. Nothing is sent to a game or outside service.
@@ -30,7 +30,7 @@ Use the separate addon only in a test environment you own/control, or in an appr
 - Client-side acknowledgement does not prove server delivery. Unknown results must not be automatically retried. The protocol is a local cooperative interface, not defense against arbitrary hostile programs running as the same OS user.
 - The native receiver's observed combat-HUD path is mouse-only, subject to menu/typing/focus, panel visibility, destination and session checks. VanaCore 0.9.115 does not guarantee exclusive UI mouse capture or distinguish every internal state. Consult the actual addon review materials and staff's approval conditions for its use; the receiver is not distributed here.
 - The Sample implementation is Windows x64. Producer-only tests are included and use synthetic temp mailboxes, not a game or a native receiver.
-- Any previous successful native addon tests were on a local isolated LandSandBoat environment, not on CatsEyeXI. This Windows Sample executable was cross-built from this public-only source, with private build metadata excluded. The offline synthetic contract tests exercised the producer source in a separate test program, not the Sample.exe WPF UI. Its Windows UI/game integration remains to be verified.
+- Any previous successful native addon tests were on a local isolated LandSandBoat environment, not on CatsEyeXI. This Windows Sample executable was cross-built from this public-only source, with private build metadata excluded. The offline synthetic contract tests exercised the producer source in a separate test program, not the Sample.exe WPF UI. The rebuilt public Sample was subsequently tested on Windows with the isolated local server in simulation mode: offline mock, pairing, in-game confirmation with simulated acknowledgement and suspension during zoning were confirmed. Return to ready after zoning was reported by the tester. Live sending with the rebuilt public Sample has not been tested.
 
 ## Build and protocol
 
