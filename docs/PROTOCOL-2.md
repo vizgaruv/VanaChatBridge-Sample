@@ -1,6 +1,6 @@
 # VanaChatBridge VCB2 — local reference producer protocol
 
-Scope: Windows Sample 0.3.4.1, separately distributed compatible native receiver 0.3.4. Do not use an unapproved native receiver on CatsEyeXI. This document describes interoperability; it does not include the receiver, expose any real tokens, or authorize automatic confirmation. VCB1 intentionally incompatible.
+Scope: Windows Sample 0.3.4.1, separate compatible native receiver 0.3.4 (not provided here). Do not use an unapproved native receiver on CatsEyeXI. This document describes interoperability; it does not include the receiver, expose any real tokens, or authorize automatic confirmation. VCB1 intentionally incompatible.
 
 ## Transport and identity
 
@@ -17,7 +17,7 @@ The selected local fixed-drive folder ends in vcb-mailbox under the exact charac
 | vcb-cancel | Producer | C1\|token\|seq |
 | vcb-ack | Receiver | A1\|tag\|seq\|result |
 
-The token is generated randomly for an explicit producer session (32 bytes encoded in lower-case hex, 64 characters). The tag is the first 16 hex characters; the on-screen comparison code is the last 8. The producer's label is Sample or LsTranslate, a compatibility label only, not authentication of an application. Use Sample for a standalone reference producer. Treat the token and mailbox as private local state. Pairing requires explicit in-game user acceptance; a valid ready must have the matching tag, identity, mode and current session. SIM mode is dry; LIVE mode is live; never enable LIVE on an unapproved server. Heartbeats normally update every 500ms, freshness under 4 seconds, and pairing expires at 30 seconds. Receiving a prior producer's stale tag cannot authorize a new pairing.
+The token is generated randomly for an explicit producer session (32 bytes encoded in lower-case hex, 64 characters). The tag is the first 16 hex characters; the on-screen comparison code is the last 8. The producer's label is Sample or LsTranslate, a compatibility label only, not authentication of an application. Use Sample for a standalone reference producer. Treat the token and mailbox as private local state. Pairing requires explicit in-game user acceptance; a valid ready must have the matching tag, identity, mode and current session. SIM/LIVE UI mode strings are the literal ASCII wire values `dry`/`live` in both ready and pause records; never enable LIVE on an unapproved server. Heartbeats normally update every 500ms, freshness under 4 seconds, and pairing expires at 30 seconds. Receiving a prior producer's stale tag cannot authorize a new pairing.
 
 PT is the positive leader ID followed by the active member IDs in actual party slot order, separated by dots, or "-" when unavailable. LS1/LS2 are a positive ID or "-". Inspect ready, not a guessed destination; request only PT, LS1 or LS2 and the exact current destination. The receiver decides whether the character is eligible to confirm.
 
@@ -33,6 +33,6 @@ A paired receiver publishes pause before withdrawing old ready, invalidates any 
 
 Sample 0.3.4.1 locally binds snapshots to session tag, per-channel observed destination generation, character ID, zone, epoch and mode; an observed move from destination A to B back to A must still retire old drafts. A party slot order change counts as a changed destination, rather than an invalid numeric sort. Reads are not atomic and validation covers actually observed records; the native receiver independently checks current context before sending. Extra snapshot binding fields are producer-local only and never alter the above wire format. Snapshot observations do not extend heartbeat deadlines. An initial pause observed after expiry of the heartbeat budget invalidates pairing regardless of overlap with ready. An already valid observed pause uses its original absolute deadline.
 
-A user leaving, logging out, unloading the addon, changing character/mode or encountering a stale or malformed session must stop or explicitly pair again when eligible. No automatic authorization. The native addon 0.3.4 enforces its own send safeguards and in-game confirmation independently of this producer. It is not part of this repository.
+A user leaving, logging out, unloading the addon, changing character/mode or encountering a stale or malformed session must stop or explicitly pair again when eligible. No automatic authorization. The separate native addon 0.3.4 enforces its own send safeguards and in-game confirmation independently of this producer. It is not part of this repository.
 
 The Sample lacks any game command/packet/memory API. The separate native receiver has UI safety constraints; in VanaCore 0.9.115 full click exclusivity and every internal menu state cannot be guaranteed. Follow staff-approved restrictions.

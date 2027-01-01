@@ -2,9 +2,9 @@
 
 **Windows reference sender 0.3.4.1 · VCB2 · MIT**
 
-A small desktop reference application for preparing a short English message outside the game and requesting one explicit in-game chat confirmation using a separately distributed compatible VanaCore addon. It is useful as a starting point for accessibility and communication tools. The Sample has no translation API, account, HTTP client, telemetry, network connection to the game, or input synthesis. It uses only a selected local mailbox folder.
+A small desktop reference application for preparing a short English message outside the game and requesting one explicit in-game chat confirmation using a separate compatible VanaCore addon (not provided here). It is useful as a starting point for accessibility and communication tools. The Sample has no translation API, account, HTTP client, telemetry, network connection to the game, or input synthesis. It uses only a selected local mailbox folder.
 
-**Important:** The native VanaChatBridge addon, version 0.3.4, is not included in this repository. This project does not constitute approval to use the addon on any server. The addon is a proposed T1 attended chat helper, awaiting CatsEyeXI staff approval. Do not use it on CatsEyeXI before approval of the actual addon and usage scope. An offline mock is available without the addon or a game.
+**Important:** The native VanaChatBridge addon, version 0.3.4, is not included in this repository. This project does not constitute approval to use the addon on any server. The addon is a proposed T1 attended chat helper; it has not been submitted to or approved by CatsEyeXI staff. Do not use it on CatsEyeXI before approval of the actual addon and usage scope. An offline mock is available without the addon or a game.
 
 ## Try the Sample offline
 
@@ -30,7 +30,7 @@ Use the separate addon only in a test environment you own/control, or in an appr
 - Client-side acknowledgement does not prove server delivery. Unknown results must not be automatically retried. The protocol is a local cooperative interface, not defense against arbitrary hostile programs running as the same OS user.
 - The native receiver's observed combat-HUD path is mouse-only, subject to menu/typing/focus, panel visibility, destination and session checks. VanaCore 0.9.115 does not guarantee exclusive UI mouse capture or distinguish every internal state. Consult the actual addon review materials and staff's approval conditions for its use; the receiver is not distributed here.
 - The Sample implementation is Windows x64. Producer-only tests are included and use synthetic temp mailboxes, not a game or a native receiver.
-- Any previous successful native addon tests were on a local isolated LandSandBoat environment, not on CatsEyeXI. This exact Windows Sample binary is built and offline contract-tested; its revised Windows UI/game integration remains to be verified.
+- Any previous successful native addon tests were on a local isolated LandSandBoat environment, not on CatsEyeXI. This exact Windows Sample executable was cross-built. The offline synthetic contract tests exercised the producer source in a separate test program, not the Sample.exe WPF UI. Its Windows UI/game integration remains to be verified.
 
 ## Build and protocol
 
@@ -38,4 +38,4 @@ See [Build and producer tests](docs/build/BUILD-SAMPLE.md) and [VCB2 protocol](d
 
 ## License
 
-The Sample source, synthetic producer tests and public protocol documentation in this repository are [MIT licensed](LICENSE). The separately distributed native addon and any private applications are **not** licensed or distributed by this repository. The self-contained binary contains third-party .NET runtime components; see the accompanying NOTICES/ files. The MIT license grants no permission to violate server rules or bypass approval. See [CatsEyeXI addon policy](https://new.catseyexi.com/addon-policy).
+The Sample source, synthetic producer tests and public protocol documentation in this repository are [MIT licensed](LICENSE). The separate native addon (not provided here) and any private applications are **not** licensed or distributed by this repository. The self-contained binary contains third-party .NET runtime components; see the accompanying NOTICES/ files. The MIT license grants no permission to violate server rules or bypass approval. See [CatsEyeXI addon policy](https://new.catseyexi.com/addon-policy).
