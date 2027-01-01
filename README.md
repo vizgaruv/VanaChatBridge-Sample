@@ -21,7 +21,7 @@ Use the separate addon only in a test environment you own/control, or in an appr
 2. Paste the mailbox path and enter the exact local test character name in Sample, then select **Pair SIM**.
 3. Compare the short code in both screens and confirm in the game. Only one local producer is permitted per character mailbox.
 4. Select a valid PT / LS1 / LS2 membership, enter a new ASCII line, and request confirmation. The exact destination/message appears in the game. Confirm it there. The Sample reports `simulated` in SIM mode.
-5. A zone transition suspends the session, drops any old draft, and may recover for the same authenticated login. If the session cannot safely resume, pair explicitly again. Cancel and expiry are supported. Stop and unpair when finished. The optional LIVE mode is not proof of server approval.
+5. A zone transition suspends the session, invalidates any pending request and old snapshot (text may remain in the editor and is not resent), and may recover for the same authenticated login. If the session cannot safely resume, pair explicitly again. Cancel and expiry are supported. Stop and unpair when finished. The optional LIVE mode is not proof of server approval.
 
 ## Constraints and limitations
 
@@ -30,7 +30,7 @@ Use the separate addon only in a test environment you own/control, or in an appr
 - Client-side acknowledgement does not prove server delivery. Unknown results must not be automatically retried. The protocol is a local cooperative interface, not defense against arbitrary hostile programs running as the same OS user.
 - The native receiver's observed combat-HUD path is mouse-only, subject to menu/typing/focus, panel visibility, destination and session checks. VanaCore 0.9.115 does not guarantee exclusive UI mouse capture or distinguish every internal state. Consult the actual addon review materials and staff's approval conditions for its use; the receiver is not distributed here.
 - The Sample implementation is Windows x64. Producer-only tests are included and use synthetic temp mailboxes, not a game or a native receiver.
-- Any previous successful native addon tests were on a local isolated LandSandBoat environment, not on CatsEyeXI. This exact Windows Sample executable was cross-built. The offline synthetic contract tests exercised the producer source in a separate test program, not the Sample.exe WPF UI. Its Windows UI/game integration remains to be verified.
+- Any previous successful native addon tests were on a local isolated LandSandBoat environment, not on CatsEyeXI. This Windows Sample executable was cross-built from this public-only source, with private build metadata excluded. The offline synthetic contract tests exercised the producer source in a separate test program, not the Sample.exe WPF UI. Its Windows UI/game integration remains to be verified.
 
 ## Build and protocol
 
